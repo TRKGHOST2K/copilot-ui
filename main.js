@@ -8,6 +8,20 @@ let ptyProcess;
 
 const notesFile = path.join(app.getPath('userData'), 'notes.json');
 
+function loadConfig() {
+  try {
+    const configPath = path.join(__dirname, 'config.json');
+    if (fs.existsSync(configPath)) {
+      return JSON.parse(fs.readFileSync(configPath, 'utf8'));
+    }
+  } catch (e) {}
+  return {};
+}
+
+const config = loadConfig();
+const terminalCwd = config.terminalCwd || os.homedir();
+const autoRunCommand = config.autoRunCommand || null;
+
 function loadNotes() {
   try {
     if (fs.existsSync(notesFile)) {
@@ -49,11 +63,17 @@ function createWindow() {
     name: 'xterm-256color',
     cols: 80,
     rows: 24,
-    cwd: os.homedir(),
+    cwd: terminalCwd,
     env: Object.assign({}, process.env, { TERM: 'xterm-256color' }),
   });
 
+  // Auto-run command once the shell prompt appears
+  let startupDone = false;
   ptyProcess.on('data', (data) => {
+    if (!startupDone && autoRunCommand && data.includes('>')) {
+      startupDone = true;
+      ptyProcess.write(autoRunCommand + '\r');
+    }
     if (mainWindow && !mainWindow.isDestroyed()) {
       mainWindow.webContents.send('terminal-data', data);
     }

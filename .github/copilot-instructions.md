@@ -25,6 +25,24 @@ The app follows standard Electron main/renderer process separation:
 | `notes-save` | renderer → main | Persist notes to disk |
 | `sessions-load` | renderer → main (invoke) | Query `~/.copilot/session-store.db` for recent sessions |
 
+## Configuration
+
+The app reads `config.json` (located next to `main.js`) on startup. This file controls the terminal's initial working directory and optional auto-run command.
+
+```json
+{
+  "terminalCwd": "C:\\copilot",
+  "autoRunCommand": "copilot"
+}
+```
+
+| Key | Default | Description |
+|---|---|---|
+| `terminalCwd` | `os.homedir()` | Directory the terminal opens in |
+| `autoRunCommand` | _(none)_ | Command sent automatically once the first shell prompt appears. Remove or set to `null` for a plain shell. |
+
+`config.json` is intentionally not committed (add to `.gitignore` if needed) so each user can configure their own paths.
+
 ## Running
 
 ```
