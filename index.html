@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Copilot Chat</title>
+  <link rel="stylesheet" href="node_modules/@xterm/xterm/css/xterm.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Terminal pane -->
+    <div id="terminal-pane">
+      <div id="terminal-header">
+        <span class="pane-title">⬛ Terminal</span>
+      </div>
+      <div id="terminal-container"></div>
+    </div>
+
+    <!-- Resize handle -->
+    <div id="resize-handle"></div>
+
+    <!-- Right column: notes + sessions -->
+    <div id="right-column">
+
+      <!-- Notes pane -->
+      <div id="notes-pane">
+        <div id="notes-header">
+          <span class="pane-title">📝 Notes</span>
+          <button id="add-tab-btn" title="New note">＋</button>
+        </div>
+
+        <div id="tab-bar"></div>
+
+        <div id="notes-body">
+          <textarea id="note-content" placeholder="Type your note here…" spellcheck="true"></textarea>
+        </div>
+
+        <div id="notes-footer">
+          <button id="insert-btn" title="Insert this note's content into the terminal">
+            ⬅ Insert into chat
+          </button>
+          <button id="delete-tab-btn" title="Delete current note">🗑 Delete</button>
+        </div>
+      </div>
+
+      <!-- Vertical resize handle -->
+      <div id="vert-resize-handle"></div>
+
+      <!-- Sessions pane -->
+      <div id="sessions-pane">
+        <div id="sessions-header">
+          <span class="pane-title">🕒 Sessions</span>
+          <button id="refresh-sessions-btn" title="Refresh">⟳</button>
+        </div>
+        <div id="sessions-list"></div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>
