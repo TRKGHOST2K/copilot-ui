@@ -4,7 +4,8 @@
   "description": "Wrapper UI for Copilot CLI with tabbed notes",
   "main": "main.js",
   "scripts": {
-    "start": "electron ."
+    "start": "electron .",
+    "dist": "electron-packager . \"Copilot UI\" --platform=win32 --arch=x64 --out=dist --overwrite --ignore=dist"
   },
   "dependencies": {
     "@xterm/addon-fit": "^0.10.0",
@@ -13,6 +14,26 @@
     "sql.js": "^1.14.1"
   },
   "devDependencies": {
-    "electron": "^29.0.0"
+    "electron": "^29.0.0",
+    "electron-builder": "^24.13.3",
+    "electron-packager": "^17.1.2"
+  },
+  "build": {
+    "appId": "com.trkghost2k.copilot-ui",
+    "productName": "Copilot UI",
+    "files": [
+      "main.js",
+      "renderer.js",
+      "index.html",
+      "styles.css",
+      "icon.png",
+      "config.json",
+      "node_modules/**/*"
+    ],
+    "win": {
+      "target": "portable",
+      "icon": "icon.png"
+    },
+    "npmRebuild": true
   }
 }

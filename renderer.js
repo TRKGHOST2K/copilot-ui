@@ -144,6 +144,13 @@ document.getElementById('note-content').addEventListener('input', () => {
 });
 
 // ─── Add / Delete ─────────────────────────────────────────────────
+document.getElementById('rename-tab-btn').addEventListener('click', () => {
+  const note = getActive();
+  if (!note) return;
+  const tab = document.querySelector('.tab.active');
+  if (tab) startRename(tab, note);
+});
+
 document.getElementById('add-tab-btn').addEventListener('click', () => {
   saveCurrentContent();
   const idx = notes.length + 1;

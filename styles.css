@@ -112,7 +112,7 @@ html, body {
   color: var(--text-muted);
 }
 
-#add-tab-btn {
+#add-tab-btn, #rename-tab-btn {
   background: none;
   border: none;
   color: var(--accent);
@@ -122,7 +122,7 @@ html, body {
   line-height: 1;
   transition: color 0.15s;
 }
-#add-tab-btn:hover { color: var(--accent-hover); }
+#add-tab-btn:hover, #rename-tab-btn:hover { color: var(--accent-hover); }
 
 /* ── Tab Bar ── */
 #tab-bar {
